@@ -1,0 +1,151 @@
+/* ═══════════════════════════════════════════════════════
+   Certificate Generator — Main Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Step badges ───────────────────────────────────────── */
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+  background: #e9ecef;
+  color: #6c757d;
+  transition: background .2s, color .2s;
+}
+
+.step-badge.active {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.step-badge.done {
+  background: #198754;
+  color: #fff;
+}
+
+/* ── Drop zone ─────────────────────────────────────────── */
+.drop-zone {
+  border: 2px dashed #0d6efd;
+  border-radius: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  background: #e8f0fe;
+  border-color: #0a58ca;
+}
+
+/* ── Editor canvas ─────────────────────────────────────── */
+#editor-wrap {
+  cursor: default;
+  background: repeating-conic-gradient(#e9ecef 0% 25%, #fff 0% 50%) 0 0 / 16px 16px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#editor-img {
+  display: block;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+/* ── Draggable field chips ─────────────────────────────── */
+.cert-field {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 2px solid #0d6efd88;
+  border-radius: 6px;
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(2px);
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow .15s, border-color .15s;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: #212529;
+  z-index: 10;
+}
+
+.cert-field:hover {
+  box-shadow: 0 2px 8px rgba(13,110,253,.3);
+  border-color: #0d6efd;
+}
+
+.cert-field.selected {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13,110,253,.25);
+  background: rgba(232,240,254,.9);
+}
+
+.cert-field.dragging {
+  cursor: grabbing;
+  opacity: .85;
+  z-index: 100;
+  box-shadow: 0 6px 18px rgba(0,0,0,.2);
+}
+
+.cert-field.hidden-field {
+  opacity: .35;
+  border-style: dashed;
+}
+
+.cert-field-icon {
+  font-size: 11px;
+  color: #0d6efd;
+}
+
+/* ── Field config panel ────────────────────────────────── */
+#field-config-panel label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 2px;
+}
+
+#field-config-panel .form-control,
+#field-config-panel .form-select {
+  font-size: .85rem;
+}
+
+/* Color + opacity row */
+.config-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: .75rem;
+}
+
+/* ── Responsive tweaks ─────────────────────────────────── */
+@media (max-width: 992px) {
+  #editor-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── Utility ───────────────────────────────────────────── */
+.pointer { cursor: pointer; }
+
+.card {
+  border-radius: 12px !important;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}

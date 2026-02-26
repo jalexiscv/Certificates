@@ -1,0 +1,5 @@
+# Allow direct image access but deny PHP execution
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>
+Options -Indexes
